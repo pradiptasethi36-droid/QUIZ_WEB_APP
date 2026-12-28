@@ -1,9 +1,10 @@
 from flask import Flask, render_template, redirect, url_for, request, session
+import os
 import random
 from questions import QUESTIONS
 
 app = Flask(__name__)
-app.secret_key = "change-this-secret-key"
+app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-key")
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -68,4 +69,8 @@ def result():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "5000")),
+        debug=os.environ.get("FLASK_DEBUG", "0") == "1",
+    )
